@@ -40,6 +40,29 @@ Bottom UART header (UART0 lines broken out, e.g. for GPS):
 
 I2C (CN1): SDA = 9, SCL = 8.
 
+## Gotchas found while porting
+
+Things that cost time on this board, so you don't lose it too:
+
+- **Touch axes are swapped.** With the display in landscape (TFT_eSPI rotation 1),
+  the XPT2046's raw X tracks the screen's *vertical* axis. Calibrate with three
+  points (top-left, top-right, bottom-left) and detect the swap from which raw
+  axis moves between the first two, rather than assuming.
+- **Touch shares the display's SPI bus.** Use TFT_eSPI's built-in touch
+  (`TOUCH_CS 1`, `getTouchRaw()` / `getTouchRawZ()`) so the library handles the
+  chip-select juggling. A pressure (Z) threshold around 400 works.
+- **Red and blue can come out swapped** with a stock ST7789 setup. If your reds
+  look blue, add `TFT_RGB_ORDER=TFT_BGR`.
+- **PSRAM makes a full frame buffer easy.** A 16-bit 320×240 sprite (~150 KB)
+  fits, so you can draw the whole screen off-screen and push it once with no
+  flicker.
+- **The native USB-C port resets the board when a serial monitor opens it.**
+  It's the ESP32-C5's USB-Serial-JTAG. Tools that toggle DTR/RTS on open reboot
+  the chip, so a logger that reconnects in a loop becomes a reboot loop. Use the
+  CH340 side for long serial sessions.
+- **Bootloader offset is `0x2000`** on the C5, not `0x1000` as on classic ESP32.
+  Merged images flashed at `0x0` already account for this.
+
 ## Confirming the chip
 
 A board is only an NM-CYD-C5 if the SoC reports **ESP32-C5**. Verify before
