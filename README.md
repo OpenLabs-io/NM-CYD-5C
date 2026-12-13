@@ -26,6 +26,7 @@ Full pinout and specs: [`hardware/`](hardware/).
 | Project | What it is | Status |
 |---|---|---|
 | [**marauder/**](marauder/) | ESP32 Marauder (Wi-Fi/BLE analysis) ported to this board — display, resistive touch, and dual-band 5 GHz scanning all working | ✅ working, prebuilt binary available |
+| [**labdeck/**](labdeck/) | Homelab status panel: 12 touch pages (services, server, storage, GPU box, network, Pi-hole, torrents, Jellyfin, Home Assistant, domains, alerts, weather) fed by a small Docker service | ✅ working, daily use |
 | [**launcher/**](launcher/) | Run several firmwares on one board with bmorcelli's Launcher: setup, which C5 firmwares work, flash budget, and the self-update gotcha | ✅ tested with Marauder, Bruce, SquachWatch |
 | [**tools/**](tools/) | `mkfont.py`: make anti-aliased TFT_eSPI fonts from any TTF | ✅ |
 

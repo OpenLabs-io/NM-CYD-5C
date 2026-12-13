@@ -1,0 +1,10 @@
+[Unit]
+Description=cyd-stats: read-only host stats for the CYD desk panel (:9103/stats)
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/bin/cyd-stats.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

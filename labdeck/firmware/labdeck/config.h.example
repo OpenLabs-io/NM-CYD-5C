@@ -1,0 +1,11 @@
+// LabDeck settings. Copy to config.h (keep it out of git) and fill in.
+#pragma once
+#define WIFI_SSID ""                       // 2.4 or 5 GHz network
+#define WIFI_PASS ""
+#define FEED_URL "http://<feed-host>:8898/cyd"   // where cyd-feed runs (can also be set in the setup portal)
+#define LAB_NAME "Homelab"                  // title on the overview
+#define GPU_BOX_NAME "GPU box"              // name of the machine running gpu-agent
+#define TZ_INFO "UTC0"                      // POSIX TZ string, e.g. "EST5EDT,M3.2.0,M11.1.0"
+#define WAN_UP_CAP 20.0f                    // your internet upload speed, Mbps
+#define NIGHT_BL 120                        // backlight 23:00-07:00 (0-255; day is 255)
+#define OTA_TOKEN ""                        // set a random string to allow Wi-Fi updates (disabled under Launcher)

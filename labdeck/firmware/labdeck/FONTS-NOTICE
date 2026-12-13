@@ -1,0 +1,7 @@
+font_reg13.h, font_b13.h, font_b18.h, font_b26.h and font_b44.h are bitmap
+renderings of Noto Sans (Regular and Bold), generated with tools/mkfont.py.
+
+Noto Sans: Copyright 2022 The Noto Project Authors
+(https://github.com/notofonts/latin-greek-cyrillic)
+Licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org
